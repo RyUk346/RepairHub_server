@@ -172,6 +172,33 @@ Every response — success or failure — follows one shape.
 
 ---
 
+## Health check
+
+`GET /health` returns uptime plus a deployment self-check. It reports whether each required environment variable is present and correctly shaped — **never a value** — so it is safe to leave public:
+
+```json
+{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "environment": "production",
+    "checks": {
+      "DATABASE_URL": "ok",
+      "DIRECT_URL": "ok",
+      "JWT_ACCESS_SECRET": "set",
+      "JWT_REFRESH_SECRET": "set",
+      "NODE_ENV": "production",
+      "CLIENT_URL": "https://repairhub.vercel.app"
+    },
+    "note": "DATABASE_URL uses a pooled connection ✓"
+  }
+}
+```
+
+It exists because the usual deployment failure is a connection string pasted into a dashboard *with its surrounding quotes* — which looks correct at a glance but breaks Prisma on the first query.
+
+---
+
 ## Authentication
 
 Send the access token on every protected route:
