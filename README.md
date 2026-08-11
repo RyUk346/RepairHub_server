@@ -4,6 +4,8 @@ Home service marketplace REST API. Customers book vetted providers (plumbers, el
 
 **Stack:** Express.js · TypeScript · Prisma ORM · PostgreSQL · JWT · bcryptjs · dotenv · CORS
 
+> **Frontend lives in a separate repository:** [RyUk346/RepairHub](https://github.com/RyUk346/RepairHub) — Next.js 14, and the deployment guide for both halves.
+
 ---
 
 ## Quick start
